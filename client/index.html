@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon MDS & PCP Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <script src="https://d3js.org/d3.v6.min.js"></script>
+</head>
+<body>
+
+<h1>Pokemon Visual Analysis Dashboard</h1>
+<!-- Container to hold all charts -->
+<div style="overflow-x: auto;">
+
+  <div class="dashboard-layout" style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; max-width: 100%; margin: 0 auto;">
+ 
+  <!-- LEFT COLUMN (520px total width) -->
+  <div class="left-column" style="flex: 1 1 640px; display: flex; flex-direction: column; gap: 20px;">
+    <div class="plot-container" style="width: 625px;">
+    <h2>Catch Rate Distribution by Type</h2>
+    <svg id="violinPlot" width="550" height="600"></svg>
+  </div>
+
+  <div class="plot-container" style="width: 625px;">
+    <h2>Filter by Stat Range</h2>
+    <div class="scatter-controls">
+      <label for="histogram-stat-select">Stat:</label>
+      <select id="histogram-stat-select">
+        <option value="total_points">Total Points</option>
+        <option value="hp">HP</option>
+        <option value="attack">Attack</option>
+        <option value="defense">Defense</option>
+        <option value="sp_attack">Sp. Atk</option>
+        <option value="sp_defense">Sp. Def</option>
+        <option value="speed">Speed</option>
+      </select>
+    </div>
+    <svg id="statHistogram" width="520" height="200"></svg>
+  </div>
+</div>
+
+ <!-- RIGHT COLUMN (1000px total width) -->
+ <div class="right-column" style="flex: 2 1 1000px; display: flex; flex-direction: column; gap: 20px;">
+
+  <!-- Top Row -->
+  <div class="top-row" style="display: flex; gap: 20px; justify-content: space-between;">
+
+    <div class="plot-container" style="width: 600px; height: 425;">
+      <h2>Stat Scatterplot</h2>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <div class="scatter-controls">
+          <label for="x-stat-select">X:</label>
+          <select id="x-stat-select">
+            <option value="attack">Attack</option>
+            <option value="defense">Defense</option>
+            <option value="speed">Speed</option>
+            <option value="hp">HP</option>
+            <option value="total_points">Total Points</option>
+          </select>
+          <label for="y-stat-select">Y:</label>
+          <select id="y-stat-select">
+            <option value="defense">Defense</option>
+            <option value="attack">Attack</option>
+            <option value="speed">Speed</option>
+            <option value="hp">HP</option>
+            <option value="total_points">Total Points</option>
+          </select>
+        </div>
+        <svg id="scatterPlot" width="550" height="400"></svg>
+      </div>
+    </div>
+
+    <div class="plot-container" style="width: 600px;">
+      <h2>Radar Comparison</h2>
+      <svg id="radarPlot" width="560" height="350"></svg>
+      <div id="radarStats" style="text-align: center; margin-top: 10px;"></div>
+      <div id="radar-tooltip" class="tooltip" style="display:none; position:absolute;"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Row (PCP) -->
+  <div class="bottom-row" style="display: flex;">
+    <div class="plot-container" style="width: 1240px;">
+      <div class="pcp-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 class="pcp-title">Parallel Coordinates Plot</h2>
+      </div>
+      <div id="pcp-container" style="overflow-x: auto;">
+        <svg id="pcpPlot" width="1100" height="390"></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+<div id="tooltip" class="tooltip"></div>
+<script src="script.js"></script>
+</body>
+</html>
