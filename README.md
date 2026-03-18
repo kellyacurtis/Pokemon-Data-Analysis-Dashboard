@@ -1,23 +1,81 @@
-# Kelly Curtis - 111426168
-# CSE 564: lab 2b
+# Pokémon Data Analysis Dashboard
 
-CSE564-LAB2B
-│── client/                # Frontend files
-│   ├── index.html         # Main HTML file
-│   ├── script.js          # JavaScript file for D3.js visualization
-│   ├── styles.css         # Styling for the web application
-│── server/                # Backend files
-│   ├── app.py             # Flask server for PCA and K-Means clustering
-│── pokedex_(Update_04.21).csv  # Dataset used for analysis
-│── README.md              # Documentation file
-│── Kelly Curtis CSE 564 Lab 2b Report.pdf  # Lab report
+## Overview
 
-Please ensure the following dependencies including Python 3 are installed:
+This project is a full-stack data visualization dashboard for exploring patterns in Pokémon data. It combines dimensionality reduction and clustering techniques with interactive visualizations to make complex relationships in the dataset easier to understand.
+
+---
+
+## Project Structure
+
+```bash
+CSE564-FinalProject2/
+│── client/
+│   ├── index.html
+│   ├── script.js
+│   ├── styles.css
+│
+│── server/
+│   ├── app.py
+│
+│── pokedex_(Update_04.21).csv
+│── README.md
+```
+
+---
+
+## Requirements
+
+Make sure you have Python 3 installed. Then install the required dependencies:
+
+```bash
 pip install flask flask-cors numpy pandas scikit-learn kneed
+```
 
-In the terminal run:
+---
 
-- cd /path/to/flask-app (in my case "cd /Users/kellycurtis/Documents/kelly-curtis-CSE564-lab2b/server")
-- python3 app.py
+## How to Run
 
-This should be running at http://127.0.0.1:5000/.
+1. Navigate to the server directory:
+
+```bash
+cd server
+```
+
+2. Start the Flask server:
+
+```bash
+python3 app.py
+```
+
+3. Open your browser and go to:
+
+```
+http://127.0.0.1:5000/
+```
+
+---
+
+## Features
+
+* Dimensionality reduction using MDS
+* Clustering with K-Means
+* Data preprocessing and scaling
+* Interactive visualizations using D3.js
+* Full-stack integration with a Flask backend
+
+---
+
+## Tech Stack
+
+* Python (Flask, NumPy, Pandas, scikit-learn)
+* JavaScript (D3.js)
+* HTML/CSS
+
+---
+
+## Notes
+
+* The frontend communicates with the Flask backend for data processing
+* The dataset is included in the repository
+* The project is designed to explore relationships between Pokémon stats through interactive visualization
